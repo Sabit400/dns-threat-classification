@@ -137,6 +137,4 @@ It extends that methodology in two ways not present in the original published st
 API. All code, data generation, and results in this repository are original work
 produced for this project.
 
-## License
 
-MIT
