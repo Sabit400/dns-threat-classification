@@ -1,0 +1,1 @@
+["packet_length", "domain_entropy", "query_rate_per_sec", "ttl", "subdomain_count", "nxdomain_ratio", "session_duration_sec", "anomaly_score", "protocol_TCP", "protocol_UDP", "traffic_type_FTP", "traffic_type_HTTP", "device_type_Mobile", "device_type_Server", "device_type_Workstation"]

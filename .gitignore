@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+venv/
+.env
+.venv/
+.pytest_cache/
+
+# Large files recreated by src/train_models.py
+results/*.joblib
+results/X_test.csv
+results/y_test.csv
