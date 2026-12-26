@@ -1,5 +1,8 @@
 # Real-Time DNS Threat Classification with Explainable Ensemble Learning
 
+[![Tests](https://github.com/Sabit400/dns-threat-classification/actions/workflows/tests.yml/badge.svg)](https://github.com/Sabit400/dns-threat-classification/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Status:** Independent ongoing research / applied project. Not yet submitted for peer review.
 
 **Author:** Sabit Md Asad ([sabitpe97.com](https://sabitpe97.com) · [GitHub](https://github.com/Sabit400) · [ResearchGate](https://researchgate.net/profile/Sabit-Md-Asad-2))
@@ -84,6 +87,12 @@ query-rate spikes and packet-size anomalies are the strongest DDoS/flood signals
 and that upstream heuristic anomaly scoring carries genuine independent signal
 beyond the raw traffic features.
 
+### Reproducibility
+
+A full rerun on 2026-12-25 (Apple M5, Python 3.14) gave 99.3% accuracy and the
+same top three features. Accuracy this high reflects how separable the synthetic
+classes are. Do not expect it on real traffic.
+
 ## Repository structure
 
 ```
@@ -100,15 +109,22 @@ dns-threat-classification/
 │   └── methodology_workflow.svg
 ├── prototype/
 │   └── app.py                # FastAPI real-time scoring service
-├── results/                  # generated metrics, plots, serialized model
+├── results/                  # metrics and plots (the model is created by training)
+├── tests/                      # pytest suite, also run on GitHub
 ├── requirements.txt
+├── requirements-dev.txt         # adds the test tools
 └── README.md
 ```
 
 ## Running it yourself
 
+The trained model (about 50 MB) is not stored here. Step 2 creates it, and steps 3
+to 5 need it. On macOS, LightGBM also needs `brew install libomp`.
+
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m pytest
 
 # 1. Generate the synthetic dataset
 python data/generate_data.py
@@ -137,4 +153,6 @@ It extends that methodology in two ways not present in the original published st
 API. All code, data generation, and results in this repository are original work
 produced for this project.
 
+## License
 
+[MIT](LICENSE)
