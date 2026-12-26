@@ -11,7 +11,7 @@ anomaly scoring, device/session metadata) so that the modeling pipeline
 can be honestly developed, tested, and evaluated end-to-end without
 depending on a restricted-access dataset.
 
-Author: Sabit Md Asad (project pipeline authored with Claude)
+Author: Sabit Md Asad
 """
 
 from pathlib import Path
